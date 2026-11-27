@@ -54,10 +54,13 @@ if (process.env.NODE_ENV === "production") {
     );
   });
 }
-app.listen(PORT, () => {
-  console.log("Server is started on port:", PORT);
-});
-
-connectDB().catch((error) => {
-  console.error("MongoDB is unavailable; note API requests may fail:", error);
-});
+connectDB()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log("Server is started on port:", PORT);
+    });
+  })
+  .catch((error) => {
+    console.error("Failed to start server:", error);
+    process.exit(1);
+  });
