@@ -25,7 +25,7 @@ if (process.env.NODE_ENV !== "production") {
 }
 
 app.use(express.json()); // this middleware will parse JSON bodies: req.body
-app.use(rateLimiter);
+app.use("/api", rateLimiter);
 
 // app.use((req, res, next) => {
 //   console.log(`request method is ${req.method} & Req URL is ${req.url}`);

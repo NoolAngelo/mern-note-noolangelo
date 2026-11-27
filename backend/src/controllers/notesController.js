@@ -1,5 +1,18 @@
 import Note from "../models/Note.js";
 
+function getNoteInput(body) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+
+  const { title, content } = body;
+  if (typeof title !== "string" || typeof content !== "string") return null;
+
+  const trimmedTitle = title.trim();
+  const trimmedContent = content.trim();
+  return trimmedTitle && trimmedContent
+    ? { title: trimmedTitle, content: trimmedContent }
+    : null;
+}
+
 export async function getAllNotes(_, res) {
   try {
     const notes = await Note.find().sort({ createdAt: -1 }); //sort in desc. order newest note first
@@ -23,9 +36,12 @@ export async function getNoteById(req, res) {
 
 export async function createNote(req, res) {
   try {
-    const { title, content } = req.body;
-    console.log(title, content);
-    const note = new Note({ title, content });
+    const noteInput = getNoteInput(req.body);
+    if (!noteInput) {
+      return res.status(400).json({ message: "Title and content are required" });
+    }
+
+    const note = new Note(noteInput);
     const savedNote = await note.save();
     res.status(201).json(savedNote);
   } catch (error) {
@@ -36,14 +52,15 @@ export async function createNote(req, res) {
 
 export async function updateNote(req, res) {
   try {
-    const { title, content } = req.body;
+    const noteInput = getNoteInput(req.body);
+    if (!noteInput) {
+      return res.status(400).json({ message: "Title and content are required" });
+    }
+
     const updatedNote = await Note.findByIdAndUpdate(
       req.params.id,
-      {
-        title,
-        content,
-      },
-      { new: true }
+      noteInput,
+      { new: true, runValidators: true },
     );
     if (!updatedNote)
       return res.status(404).json({ message: "Note not found" });

@@ -44,13 +44,14 @@ const CreatePage = () => {
           </Link>
           <div className="card bg-base-100">
             <div className="card-body">
-              <h2 className="card-title text=2xl mb-4">Create New Note</h2>
+              <h2 className="card-title text-2xl mb-4">Create New Note</h2>
               <form onSubmit={handleSubmit}>
                 <div className="form-control mb-4">
-                  <label className="label">
+                  <label className="label" htmlFor="note-title">
                     <span className="label-text">Title</span>
                   </label>
                   <input
+                    id="note-title"
                     type="text"
                     placeholder="Note Title"
                     className="input input-bordered"
@@ -60,10 +61,11 @@ const CreatePage = () => {
                 </div>
 
                 <div className="form-control mb-4">
-                  <label className="label">
+                  <label className="label" htmlFor="note-content">
                     <span className="label-text">Content</span>
                   </label>
                   <textarea
+                    id="note-content"
                     placeholder="Write your note here.."
                     className="textarea textarea-bordered h-32"
                     value={content}

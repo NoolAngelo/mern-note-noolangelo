@@ -71,6 +71,18 @@ const NoteDetailPage = () => {
     );
   }
 
+  if (!note) {
+    return (
+      <div className="min-h-screen bg-base-200 flex flex-col items-center justify-center gap-4">
+        <p>Unable to load this note.</p>
+        <Link to="/" className="btn btn-ghost">
+          <ArrowLeftIcon className="h-5 w-5" />
+          Back to Notes
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-base-200">
       <div className="container mx-auto px-4 py-8">
@@ -92,10 +104,11 @@ const NoteDetailPage = () => {
           <div className="card bg-base-100">
             <div className="card-body">
               <div className="form-control mb-4">
-                <label className="label">
+                <label className="label" htmlFor="note-title">
                   <span className="label-text">Title</span>
                 </label>
                 <input
+                  id="note-title"
                   type="text"
                   placeholder="Note title"
                   className="input input-bordered"
@@ -105,10 +118,11 @@ const NoteDetailPage = () => {
               </div>
 
               <div className="form-control mb-4">
-                <label className="label">
+                <label className="label" htmlFor="note-content">
                   <span className="label-text">Content</span>
                 </label>
                 <textarea
+                  id="note-content"
                   placeholder="Write your note here..."
                   className="textarea textarea-bordered h-32"
                   value={note.content}

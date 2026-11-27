@@ -1,4 +1,5 @@
 import express from "express";
+import mongoose from "mongoose";
 import {
   createNote,
   deleteNote,
@@ -8,6 +9,13 @@ import {
 } from "../controllers/notesController.js";
 
 const router = express.Router();
+
+router.param("id", (req, res, next, id) => {
+  if (!mongoose.isObjectIdOrHexString(id)) {
+    return res.status(400).json({ message: "Invalid note ID" });
+  }
+  next();
+});
 
 router.get("/", getAllNotes);
 router.get("/:id", getNoteById);

@@ -11,20 +11,21 @@ const HomePage = () => {
   const [isRateLimited, setIsRateLimited] = useState(false);
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const fetchNotes = async () => {
       try {
         const res = await api.get("/notes");
-        console.log(res.data);
         setNotes(res.data);
         setIsRateLimited(false);
+        setLoadError(false);
       } catch (error) {
-        console.log("Error fetching Notes");
-        console.log(error);
         if (error.response?.status === 429) {
           setIsRateLimited(true);
         } else {
+          setLoadError(true);
           toast.error("Failed to load Notes");
         }
       } finally {
@@ -33,7 +34,7 @@ const HomePage = () => {
     };
 
     fetchNotes();
-  }, []);
+  }, [attempt]);
 
   return (
     <div className="min-h-screen">
@@ -46,9 +47,26 @@ const HomePage = () => {
           <div className="text-center text-primary py-10">Loading notes...</div>
         )}
 
-        {notes.length === 0 && !isRateLimited && <NotesNotFound />}
+        {loadError && (
+          <div className="text-center py-10">
+            <p className="mb-4">Couldn’t load your notes.</p>
+            <button
+              className="btn btn-primary"
+              onClick={() => {
+                setLoading(true);
+                setAttempt((current) => current + 1);
+              }}
+            >
+              Try again
+            </button>
+          </div>
+        )}
 
-        {notes.length > 0 && !isRateLimited && (
+        {!loading && !loadError && notes.length === 0 && !isRateLimited && (
+          <NotesNotFound />
+        )}
+
+        {!loading && !loadError && notes.length > 0 && !isRateLimited && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {notes.map((note) => (
               <NoteCard key={note._id} note={note} setNotes={setNotes} />
