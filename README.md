@@ -6,7 +6,7 @@ A full-stack note-taking application built with the MERN stack (MongoDB, Express
 
 - **Create, Read, Update, Delete** notes
 - **Modern UI** with Tailwind CSS and DaisyUI
-- **Rate Limiting** with Upstash Redis
+- **In-memory rate limiting** without an external Redis service
 - **Responsive Design**
 - **React Router** for seamless navigation
 - **MongoDB** for data persistence
@@ -25,7 +25,7 @@ A full-stack note-taking application built with the MERN stack (MongoDB, Express
 **Backend:**
 - Node.js & Express
 - MongoDB & Mongoose
-- Upstash Redis (Rate Limiting)
+- express-rate-limit (in-memory rate limiting)
 - CORS
 
 ## Getting Started
@@ -34,7 +34,6 @@ A full-stack note-taking application built with the MERN stack (MongoDB, Express
 
 - Node.js (v16 or higher)
 - MongoDB database
-- Upstash Redis account (for rate limiting)
 
 ### Installation
 
@@ -56,8 +55,6 @@ A full-stack note-taking application built with the MERN stack (MongoDB, Express
    MONGO_URI=your_mongodb_connection_string
    PORT=5001
    NODE_ENV=development
-   UPSTASH_REDIS_REST_URL=your_upstash_redis_url
-   UPSTASH_REDIS_REST_TOKEN=your_upstash_redis_token
    ```
 
 4. **Run the application**
@@ -84,7 +81,7 @@ A full-stack note-taking application built with the MERN stack (MongoDB, Express
 mern-noteapp/
 ├── backend/
 │   ├── src/
-│   │   ├── config/          # Database & Upstash config
+│   │   ├── config/          # Database config
 │   │   ├── controllers/     # Route controllers
 │   │   ├── middleware/      # Rate limiter middleware
 │   │   ├── models/          # MongoDB models

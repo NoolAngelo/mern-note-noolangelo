@@ -8,6 +8,6 @@ export default {
   },
   plugins: [daisyui],
   daisyui: {
-    themes: ["forest", "coffee", "lofi"],
+    themes: ["forest"],
   },
 };

@@ -15,6 +15,8 @@ const PORT = process.env.PORT || 5001;
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
+
 //middleware
 if (process.env.NODE_ENV !== "production") {
   app.use(
@@ -26,11 +28,6 @@ if (process.env.NODE_ENV !== "production") {
 
 app.use(express.json()); // this middleware will parse JSON bodies: req.body
 app.use("/api", rateLimiter);
-
-// app.use((req, res, next) => {
-//   console.log(`request method is ${req.method} & Req URL is ${req.url}`);
-//   next();
-// });
 
 app.use("/api/notes", noteRoutes);
 

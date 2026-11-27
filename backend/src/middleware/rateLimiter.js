@@ -1,19 +1,12 @@
-import ratelimit from "../config/upstash.js";
+import { rateLimit } from "express-rate-limit";
 
-const rateLimiter = async (req, res, next) => {
-  try {
-    const ip = req.ip || "anonymous";
-    const { success } = await ratelimit.limit(ip);
-    if (!success) {
-      return res.status(429).json({
-        message: "Too many request, please try again later",
-      });
-    }
-    next();
-  } catch (error) {
-    console.log("Rate limit error", error);
-    next(error);
-  }
-};
+// ponytail: per-instance limits reset on restart; use a shared store when scaling.
+const rateLimiter = rateLimit({
+  windowMs: 20 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Too many requests, please try again later" },
+});
 
 export default rateLimiter;

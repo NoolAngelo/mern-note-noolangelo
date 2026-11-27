@@ -1,4 +1,4 @@
-import mongoose, { Schema } from "mongoose";
+import mongoose from "mongoose";
 
 //1st step: you need to create schema
 //2nd step: you would create a model based off of the schema
