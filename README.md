@@ -45,7 +45,8 @@ A full-stack note-taking application built with the MERN stack (MongoDB, Express
 
 2. **Install dependencies**
    ```bash
-   npm run build
+   npm install --prefix backend
+   npm install --prefix frontend
    ```
 
 3. **Set up environment variables**
